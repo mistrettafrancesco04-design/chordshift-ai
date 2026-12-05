@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Jarvis">
+  <meta name="theme-color" content="#05070d">
+  <title>Jarvis</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="idle">
+  <header class="topbar">
+    <button id="newBtn" class="icon-btn" aria-label="Neues Gespräch">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <h1>JARVIS</h1>
+    <button id="settingsBtn" class="icon-btn" aria-label="Einstellungen">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <main id="log" class="log" aria-live="polite">
+    <section id="welcome" class="welcome">
+      <p class="greeting" id="greeting">Wie kann ich helfen?</p>
+      <div class="chips" id="chips">
+        <button class="chip">Wie wird das Wetter morgen?</button>
+        <button class="chip">Was gibt es heute für Nachrichten?</button>
+        <button class="chip">Merk dir: Ich trinke Kaffee schwarz.</button>
+        <button class="chip">Erklär mir Zinseszins in einfachen Worten.</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dock">
+    <p id="status" class="status" role="status"></p>
+    <button id="orb" class="orb" aria-label="Sprechen">
+      <span class="orb-ring"></span>
+      <span class="orb-core"></span>
+      <svg class="orb-icon mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <svg class="orb-icon stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+    </button>
+    <form id="form" class="composer" autocomplete="off">
+      <textarea id="input" rows="1" placeholder="Schreiben oder Orb antippen …" enterkeyhint="send" aria-label="Nachricht"></textarea>
+      <button id="sendBtn" class="send" type="submit" aria-label="Senden" disabled>
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </form>
+  </footer>
+
+  <!-- Einstellungen -->
+  <section id="settings" class="sheet" aria-label="Einstellungen" hidden>
+    <header class="sheet-bar">
+      <h2>Einstellungen</h2>
+      <button id="closeSettings" class="text-btn">Fertig</button>
+    </header>
+    <div class="sheet-body">
+      <div id="keyIntro" class="intro" hidden>
+        <p><strong>Willkommen!</strong> Jarvis denkt mit Claude von Anthropic. Dafür brauchst du einmalig einen API-Schlüssel:</p>
+        <ol>
+          <li>Auf <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> anmelden.</li>
+          <li>Guthaben aufladen (z. B. 5 €) und ein Ausgabenlimit setzen.</li>
+          <li>„Create Key“ tippen, Schlüssel kopieren und unten einfügen.</li>
+        </ol>
+      </div>
+
+      <label class="field">
+        <span>API-Schlüssel</span>
+        <input id="keyInput" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <small>Bleibt nur auf diesem Gerät und geht nur an Anthropic.</small>
+      </label>
+
+      <label class="field">
+        <span>Wie soll Jarvis dich nennen?</span>
+        <input id="nameInput" type="text" placeholder="z. B. Francesco" autocomplete="given-name">
+      </label>
+
+      <label class="field">
+        <span>Wohnort (für Wetter &amp; Co.)</span>
+        <input id="cityInput" type="text" placeholder="z. B. München" autocomplete="address-level2">
+      </label>
+
+      <div class="group">
+        <label class="toggle"><span>Antworten vorlesen</span><input id="speakToggle" type="checkbox"></label>
+        <label class="toggle"><span>Danach weiter zuhören<small>Gesprächsmodus: nach jeder Antwort sofort wieder zuhören</small></span><input id="convToggle" type="checkbox"></label>
+        <label class="select"><span>Stimme</span><select id="voiceSelect"><option value="">Automatisch</option></select></label>
+        <label class="select"><span>Denken</span>
+          <select id="effortSelect">
+            <option value="low">Schnell</option>
+            <option value="medium">Ausgewogen</option>
+            <option value="high">Gründlich</option>
+          </select>
+        </label>
+      </div>
+
+      <h3>Gedächtnis</h3>
+      <p class="hint-text">Das hat sich Jarvis über dich gemerkt. Sag z. B. „Merk dir, dass …“ oder „Vergiss …“.</p>
+      <ul id="memoryList" class="memory-list"></ul>
+
+      <h3>Mit Siri starten</h3>
+      <p class="hint-text">Kurzbefehl anlegen, dann reicht „Hey Siri, Jarvis“. Anleitung in der README im Ordner <code>jarvis/</code>.</p>
+
+      <button id="wipeBtn" class="danger-btn">Gespräch, Gedächtnis und Schlüssel löschen</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
